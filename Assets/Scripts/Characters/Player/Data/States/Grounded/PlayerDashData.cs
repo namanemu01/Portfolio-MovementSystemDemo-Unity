@@ -8,16 +8,19 @@ namespace MovementStstem
     [Serializable]
     public class PlayerDashData 
     {
-        //15.3Ìí¼ÓËÙ¶ÈĞŞ¸ÄÆ÷ ²¢½«´ËÊı¾İ±í´æÈë¶ÔÓ¦µÄ µØÃæ×´Ì¬Êı¾İ±íÖĞ
+        //15.3ï¿½ï¿½ï¿½ï¿½ï¿½Ù¶ï¿½ï¿½Ş¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½İ±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½ï¿½İ±ï¿½ï¿½ï¿½
         [field: SerializeField][field:Range(1f,3f)]public float SpeedModifier { get; private set; } = 2f;
+
+        //Day 2: é—ªé¿æ¶ˆè€—ä½“åŠ›
+        [field: SerializeField][field: Range(0f, 100f)] public float DashStaminaCost { get; private set; } = 25f;
 
         [field:SerializeField]public PlayerRotationData RotationData { get; private set; }
 
-        //±»ÊÓÎªÁ¬ĞøµÄÊ±¼ä
+        //ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½
         [field: SerializeField][field: Range(0f, 2f)] public float TimeToBeConsideredConsecutive { get; private set; } = 1f;
-        //Á¬Ğø³å´ÌÏŞÖÆÊıÁ¿
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         [field: SerializeField][field: Range(1,10)] public int ConsecutiveDashesLimitAmount { get; private set; } = 2;
-        //³å´ÌÏŞÖÆµ½´ïµÄÀäÈ´Ê±¼ä
+        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È´Ê±ï¿½ï¿½
         [field: SerializeField][field: Range(0f, 5f)] public float DashLimitReachedCooldown { get; private set; } = 1.75f;
     }
 }

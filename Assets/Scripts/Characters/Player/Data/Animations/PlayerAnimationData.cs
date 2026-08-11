@@ -28,8 +28,12 @@ namespace MovementStstem
         [SerializeField] private string rollParameterName = "isRolling";
         [SerializeField] private string hardLandParameterName = "isHardLanding";
 
+        [SerializeField] private string attackParameterName = "isAttacking";
+        [SerializeField] private string attackComboParameterName = "attackCombo";
+
         [Header("Airborne Parameter Name")]
         [SerializeField] private string fallParameterName = "isFalling";
+        
 
         //为hash创建属性 为上面的每个变量复制此行并重复命名他们
         public int GroundedParemeterHash { get; private set; }
@@ -47,6 +51,9 @@ namespace MovementStstem
         public int HardStopParemeterHash { get; private set; }
         public int RollParemeterHash { get; private set; }
         public int HardLandParemeterHash { get; private set; }
+
+        public int AttackParemeterHash { get; private set; }
+        public int AttackComboParemeterHash { get; private set; }
 
         public int FallParemeterHash { get; private set; }
         /// <summary>
@@ -69,7 +76,9 @@ namespace MovementStstem
             HardStopParemeterHash = Animator.StringToHash(hardStopParameterName);
             RollParemeterHash = Animator.StringToHash(rollParameterName);
             HardLandParemeterHash = Animator.StringToHash(hardLandParameterName);
-            
+            AttackParemeterHash = Animator.StringToHash(attackParameterName);
+            AttackComboParemeterHash = Animator.StringToHash(attackComboParameterName);
+
             FallParemeterHash = Animator.StringToHash(fallParameterName);
            
         }

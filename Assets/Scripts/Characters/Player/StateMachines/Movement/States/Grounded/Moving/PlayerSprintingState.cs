@@ -32,30 +32,43 @@ namespace MovementStstem
             shouldResetSprintState = true;
 
             startTime = Time.time;
+
+            //Day 2: 疾跑期间不恢复体力
+            stateMachine.Player.Stamina?.SetCanRegen(false);
         }
         public override void Exit()
         {
             base.Exit();
 
             StopAnimation(stateMachine.Player.AnimationData.SprintParemeterHash);
-           
+
             if(shouldResetSprintState)
             {
                 keepSprinting = false;
                 stateMachine.ReusableData.ShouldSprint = false;
             }
+
+            //Day 2: 疾跑结束恢复体力恢复
+            stateMachine.Player.Stamina?.SetCanRegen(true);
         }
         public override void Update()
         {
             base.Update();
-            if(keepSprinting)
+
+            //Day 2: 疾跑持续消耗体力，耗尽时退出
+            stateMachine.Player.Stamina?.ConsumeOverTime(sprintData.StaminaCostPerSecond);
+            if (stateMachine.Player.Stamina != null && stateMachine.Player.Stamina.CurrentStamina <= 0f)
+            {
+                StopSprinting();
+                return;
+            }
+
+            // 只要玩家还在长按 Sprint（ShouldSprint 为 true）或再次触发了 performed，就保持疾跑
+            if (keepSprinting || stateMachine.ReusableData.ShouldSprint)
             {
                 return;
             }
-            if(Time.time < startTime + sprintData.SprintToRunTime)
-            {
-                return;
-            }
+
             StopSprinting();
         }
 
@@ -120,6 +133,7 @@ namespace MovementStstem
         protected override void OnSprintCanceled(InputAction.CallbackContext context)
         {
             keepSprinting = false;
+            isSprintButtonPressed = false;
 
             stateMachine.ReusableData.ShouldSprint = false;
         }

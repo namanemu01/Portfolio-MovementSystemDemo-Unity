@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目概览
 
-这是一个基于 **Unity 2022.3.55f1c1** 的第三人称角色移动系统 Demo，核心是使用状态机组织玩家在地面的 Idle / Walk / Run / Dash / Jump / Fall / Landing 等移动逻辑。项目代码主要使用 C#，注释和文档以中文为主。
+这是一个基于 **Unity 2022.3.55f1c1** 的第三人称角色移动系统 Demo，核心是使用状态机组织玩家在地面的 Idle / Walk / Run / Sprint / Dash / Jump / Fall / Landing 以及攻击等逻辑。项目代码主要使用 C#，注释和文档以中文为主。
+
+更详细的面试/改造说明见 [项目说明文档.md](./项目说明文档.md)，基础介绍见 [README.md](./README.md)。
 
 ## 常用开发与运行方式
 
@@ -24,22 +26,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 步行切换：`Left Ctrl`
 - 冲刺/突进：`Left Shift` 或 `鼠标右键`
 - 跳跃：`Space`
+- 攻击：`鼠标左键`
 - 退出面板：`Escape`
+
+> 注：Dash 与 Sprint 共用 `Left Shift` / `鼠标右键`，通过按键时长区分短按闪避与长按疾跑。
 
 ## 高层架构
 
 ### 通用状态机层
 
 - `Assets/Scripts/StateMachine/IState.cs`：状态接口，定义 Enter / Exit / HandleInput / Update / PhysicsUpdate，以及动画事件和触发器回调。
-- `Assets/Scripts/StateMachine/StateMachine.cs`：抽象状态机，持有 `currentState` 并提供 `ChangeState` 与更新转发。注意：当前实现中 `OnAnimationExitEvent()` 和 `OnAnimationTransitionEvent()` 错误地转发了 `OnAnimationEnterEvent()`，这是一个已知稳定性问题。
+- `Assets/Scripts/StateMachine/StateMachine.cs`：抽象状态机，持有 `currentState` 并提供 `ChangeState` 与更新转发。
 
 ### 玩家移动状态机
 
 - `Assets/Scripts/Characters/Player/Player.cs`：MonoBehaviour 入口。在 `Awake` 中缓存 Rigidbody、Animator、Input、碰撞体工具、相机工具、动画数据，并实例化 `PlayerMovementStateMachine`；在 `Start` 中切换到 `IdlingState`；在 `Update` / `FixedUpdate` 中转发状态机更新。
-- `Assets/Scripts/Characters/Player/StateMachines/Movement/PlayerMovementStateMachine.cs`：继承通用 `StateMachine`，持有玩家引用、共享数据 `ReusableData`，并在构造函数中实例化所有具体状态（Idle、Walk、Run、Sprint、Dash、Stopping、Landing、Jump、Fall 等）。
+- `Assets/Scripts/Characters/Player/StateMachines/Movement/PlayerMovementStateMachine.cs`：继承通用 `StateMachine`，持有玩家引用、共享数据 `ReusableData`，并在构造函数中实例化所有具体状态。
 - `Assets/Scripts/Characters/Player/StateMachines/Movement/States/PlayerMovementState.cs`：所有移动状态的基类，封装输入读取、移动/旋转/减速、动画启停、相机回中等公共逻辑。子状态按层次继承：
   - `PlayerMovementState` → `PlayerGroundedState` / `PlayerAirborneState`
-  - `PlayerGroundedState` → `PlayerIdlingState`、`PlayerMovingState` → Walk/Run/Sprint/Dash，`PlayerStoppingState` 子类，`PlayerLandingState` 子类
+  - `PlayerGroundedState` → `PlayerIdlingState`、`PlayerMovingState` → Walk/Run/Sprint、`PlayerStoppingState` 子类、`PlayerLandingState` 子类、`PlayerDashingState`、`PlayerAttackingState`
   - `PlayerAirborneState` → `PlayerJumpingState`、`PlayerFallingState`
 
 ### 数据驱动
@@ -53,6 +58,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `Assets/Scripts/Characters/Player/Utilities/Input/PlayerInput.cs`：封装 `PlayerInputActions`，在 `OnEnable/OnDisable` 中启用/禁用输入，并提供 `DisableActionFor` 用于临时禁用某个 Action。
 - `Assets/InputAction/Characters/Player/PlayerInputActions.inputactions`：Input System 资源，定义 Player Action Map 与绑定。
 
+### 体力系统
+
+- `Assets/Scripts/Characters/Player/PlayerStamina.cs`：维护当前/最大体力、恢复速率，提供 `RegenStamina` / `TryConsumeStamina` / `SetCanRegen` 等接口。消耗/恢复由具体状态通过 `SetCanRegen` 控制。
+- `Assets/Scripts/UI/StaminaBarUI.cs`：监听 `PlayerStamina`，驱动 Canvas 下的 Slider 更新。
+
+### 攻击与敌人
+
+- `Assets/Scripts/Characters/Player/StateMachines/Movement/States/Grounded/Attacking/PlayerAttackingState.cs`：地面攻击状态，进入时启用 `Player.AttackCollider`，退出时关闭。
+- `Assets/Scripts/Characters/Player/PlayerAttackTrigger.cs`：挂载在攻击碰撞器上，通过 `OnTriggerEnter` 检测 `IDamageable` 目标，同一攻击动作内避免重复伤害。
+- `Assets/Scripts/InterFaces/IDamageable.cs`：受伤接口。
+- `Assets/Scripts/Characters/Enemy/Enemy.cs` 与 `Assets/Scripts/Characters/Enemy/EnemyHealth.cs`：敌人实现 `IDamageable`，处理受击与死亡动画。
+
 ### 相机与 UI
 
 - `Assets/Scripts/Camera/CameraZoom.cs`：挂载在 Cinemachine 虚拟相机上，通过 `CinemachineFramingTransposer` 和 `CinemachineInputProvider` 实现滚轮缩放。
@@ -60,10 +77,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 已知问题与注意事项
 
-1. **动画事件转发错误**：`StateMachine.OnAnimationExitEvent()` 与 `OnAnimationTransitionEvent()` 当前调用了 `currentState?.OnAnimationEnterEvent()`，应分别改为调用 `OnAnimationExitEvent()` 与 `OnAnimationTransitionEvent()`。
-2. **共享数据命名不一致**：代码中存在 `ReuseableData` / `ReusableData` 混用，新增或修改状态时应统一使用 `ReusableData` 命名，避免引用断链。
-3. **无自动化测试**：当前没有单元测试或 PlayMode 测试；修改状态机核心逻辑后应在 `SampleScene` 中手动回归移动、跳跃、冲刺、落地等流程。
-4. **脚本编码**：部分历史脚本使用 GB2312/GBK 编码保存，直接用 UTF-8 读取时中文注释可能乱码；编辑后建议统一保存为 UTF-8。
+1. **共享数据命名不一致**：代码中 `PlayerStateReuseableData`（类名拼写）与 `ReusableData`（属性命名）混用，新增或修改状态时应统一使用 `ReusableData` 命名，避免引用断链。
+2. **无自动化测试**：当前没有单元测试或 PlayMode 测试；修改状态机核心逻辑后应在 `SampleScene` 中手动回归移动、跳跃、冲刺、落地、攻击等流程。
+3. **脚本编码**：部分历史脚本使用 GB2312/GBK 编码保存，直接用 UTF-8 读取时中文注释可能乱码；编辑后建议统一保存为 UTF-8。
+4. **攻击状态硬编码时长**：`PlayerAttackingState.Update` 中通过 `Time.time > startTime + 1.033f` 回到 Idle，后续如需连段攻击应改为动画事件或配置驱动。
 
 ## 扩展建议
 

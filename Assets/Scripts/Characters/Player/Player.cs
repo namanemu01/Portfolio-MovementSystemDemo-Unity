@@ -6,8 +6,12 @@ using UnityEngine;
 namespace MovementStstem
 {
     [RequireComponent(typeof(PlayerInput))]
+    [RequireComponent(typeof(PlayerStamina))]
     public class Player : MonoBehaviour
     {
+        [field:Header("Combat")]//碰状体结构，给玩家用于触碰
+        [field:SerializeField]public Collider AttackCollider { get; private set; }
+
         [field:Header("References")]
         //12.3 ���òο���player�ű��� ���ο�����Ϊplayerso
         [field:SerializeField] public PlayerSO Data {  get; private set; }
@@ -33,6 +37,7 @@ namespace MovementStstem
         
         public Animator Animator { get; private set; }
         public PlayerInput Input { get; private set; }
+        public PlayerStamina Stamina { get; private set; }
         
         private PlayerMovementStateMachine movementStateMachine;
         private void Awake()
@@ -44,6 +49,8 @@ namespace MovementStstem
 
             //获取输入脚本
             Input = GetComponent<PlayerInput>();
+            //Day 2: 获取体力组件
+            Stamina = GetComponent<PlayerStamina>();
 
             //关键引用判空检查
             if (Data == null)
@@ -108,6 +115,12 @@ namespace MovementStstem
            
             //��ʼ��״̬��������ҽ�����ϷĬ��״̬���óɴ���״̬
             movementStateMachine.ChangeState(movementStateMachine.IdlingState);
+
+            //确保攻击碰撞器初始为关闭状态，避免未攻击时触发伤害
+            if (AttackCollider != null)
+            {
+                AttackCollider.enabled = false;
+            }
 
         }
 

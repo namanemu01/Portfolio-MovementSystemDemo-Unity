@@ -36,6 +36,9 @@ namespace MovementStstem
 
             stateMachine.ReusableData.RotationData = dashData.RotationData;
 
+            //Day 2: 闪避期间不恢复体力
+            stateMachine.Player.Stamina?.SetCanRegen(false);
+
            // Dash();
 
             shouldKeepRotating = stateMachine.ReusableData.MovementInput != Vector2.zero;
@@ -71,6 +74,9 @@ namespace MovementStstem
             StopAnimation(stateMachine.Player.AnimationData.DashParemeterHash);
 
             SetBaseRotationData();
+
+            //Day 2: 闪避结束恢复体力恢复
+            stateMachine.Player.Stamina?.SetCanRegen(true);
         }
 
         public override void PhysicsUpdate()
@@ -181,11 +187,10 @@ namespace MovementStstem
             shouldKeepRotating = true;
         }
 
-        protected override void OnDashStarted(InputAction.CallbackContext context)
+        //Day 2: Dash 已合并到 Sprint，冲刺状态中不响应短按闪避
+        protected override void OnSprintCanceled(InputAction.CallbackContext context)
         {
-            //这里要完成的逻辑是 持续冲刺 停下之后接得是硬停止状态
-            //使用动画事件在关键帧 添加事件 并且可以在动画进入该帧时调用特定方法
-            //但是需要创建动画之后才能测试 现在最多就是写方法
+            stateMachine.ReusableData.ShouldSprint = false;
         }
         #endregion
 

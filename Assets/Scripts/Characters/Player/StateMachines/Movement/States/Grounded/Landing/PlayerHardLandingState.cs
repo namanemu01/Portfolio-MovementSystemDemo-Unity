@@ -119,9 +119,10 @@ namespace MovementStstem
             //硬着陆状态不能跳跃 这里留空意味着不执行跳跃
         }
 
-        protected override void OnDashStarted(InputAction.CallbackContext context)
+        //Day 2: Dash 已合并到 Sprint，硬着陆状态不响应短按闪避
+        protected override void OnSprintCanceled(InputAction.CallbackContext context)
         {
-            //硬着陆状态不能冲刺
+            stateMachine.ReusableData.ShouldSprint = false;
         }
 
         private void OnMovementStarted(InputAction.CallbackContext context)

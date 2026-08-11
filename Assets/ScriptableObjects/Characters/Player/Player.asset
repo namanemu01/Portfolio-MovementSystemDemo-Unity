@@ -82,6 +82,8 @@ MonoBehaviour:
       m_RotationOrder: 4
     <BaseRotationData>k__BackingField:
       <TargetRotationReachTime>k__BackingField: {x: 0, y: 0.14, z: 0}
+    <MaxStamina>k__BackingField: 100
+    <StaminaRegenRate>k__BackingField: 15
     <IdleData>k__BackingField:
       <BackwardsCameraRecenteringData>k__BackingField:
       - <MinimumAngle>k__BackingField: 80
@@ -101,8 +103,10 @@ MonoBehaviour:
       <SpeedModifier>k__BackingField: 1.7
       <SprintToRunTime>k__BackingField: 1
       <RunToWalkTime>k__BackingField: 0.5
+      <StaminaCostPerSecond>k__BackingField: 20
     <DashData>k__BackingField:
       <SpeedModifier>k__BackingField: 2
+      <DashStaminaCost>k__BackingField: 25
       <RotationData>k__BackingField:
         <TargetRotationReachTime>k__BackingField: {x: 0, y: 0, z: 0}
       <TimeToBeConsideredConsecutive>k__BackingField: 1
@@ -114,6 +118,20 @@ MonoBehaviour:
       <HardDecelerationForce>k__BackingField: 5
     <RollData>k__BackingField:
       <SpeedModifier>k__BackingField: 1
+    <BaseCombo>k__BackingField:
+    - <AttackName>k__BackingField: attack1
+      <Damage>k__BackingField: 10
+      <StaminaCost>k__BackingField: 15
+      <ComboWindowStart>k__BackingField: 0.3
+      <ComboWindowEnd>k__BackingField: 0.8
+      <AttackDuration>k__BackingField: 1
+    - <AttackName>k__BackingField: attack2
+      <Damage>k__BackingField: 15
+      <StaminaCost>k__BackingField: 20
+      <ComboWindowStart>k__BackingField: 0.3
+      <ComboWindowEnd>k__BackingField: 0.8
+      <AttackDuration>k__BackingField: 1
+    <EnhancedCombo>k__BackingField: []
   <AirborneData>k__BackingField:
     <JumpData>k__BackingField:
       <RotationData>k__BackingField:

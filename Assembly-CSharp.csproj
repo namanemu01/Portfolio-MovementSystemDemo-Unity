@@ -60,12 +60,15 @@
     <Analyzer Include="W:\DownloadApp\u3d\2022.3.55f1c1\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Scripts\Characters\Enemy\EnemyHealth.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\PlayerStateReusableData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\PlayerGroundedState.cs" />
+    <Compile Include="Assets\Scripts\Characters\Enemy\Enemy.cs" />
     <Compile Include="Assets\InputAction\Characters\Player\PlayerInputActions.cs" />
     <Compile Include="Assets\Scripts\Data\Colliders\SlopeData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Utilities\Colliders\PlayerCapsuleColliderUtility.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Grounded\Moving\PlayerWalkData.cs" />
+    <Compile Include="Assets\Scripts\Characters\Player\Data\States\Grounded\Attacking\PlayerAttackData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Grounded\Landing\PlayerRollData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Grounded\PlayerIdleData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Landing\PlayerLightLandingState.cs" />
@@ -80,6 +83,7 @@
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Grounded\PlayerDashData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Utilities\Animation\AnimationEventForwarder.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\PlayerIdlingState.cs" />
+    <Compile Include="Assets\Scripts\Characters\Enemy\Data\EnemyHealthData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\PlayerRotationData.cs" />
     <Compile Include="Assets\Scripts\StateMachine\IState.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Airborne\PlayerJumpData.cs" />
@@ -89,11 +93,15 @@
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Stopping\PlayerHardStoppingState.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Moving\PlayerSprintingState.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Landing\PlayerRollingState.cs" />
+    <Compile Include="Assets\Scripts\UI\StaminaBarUI.cs" />
+    <Compile Include="Assets\Scripts\Characters\Player\PlayerStamina.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Moving\PlayerRunningState.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Airborne\PlayerJumpingState.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\Cameras\PlayerCameraRecenteringData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Stopping\PlayerMediumStoppingState.cs" />
+    <Compile Include="Assets\Scripts\Characters\Player\PlayerAttackTrigger.cs" />
     <Compile Include="Assets\Scripts\UI\QuitPanel.cs" />
+    <Compile Include="Assets\Scripts\Characters\Enemy\Animations\EnemyAnimationData.cs" />
     <Compile Include="Assets\Scripts\Data\Colliders\DefaultColliderData.cs" />
     <Compile Include="Assets\Scripts\Camera\CameraZoom.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\PlayerMovementStateMachine.cs" />
@@ -112,6 +120,8 @@
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\PlayerDashingState.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Airborne\PlayerAirborneData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Grounded\Moving\PlayerSprintData.cs" />
+    <Compile Include="Assets\Scripts\InterFaces\IDamageable.cs" />
+    <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Attacking\PlayerAttackingState.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Materials\kenney_prototype-textures\License.txt" />

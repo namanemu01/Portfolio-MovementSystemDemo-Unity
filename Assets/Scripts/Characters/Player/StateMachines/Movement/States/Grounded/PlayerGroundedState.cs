@@ -14,6 +14,10 @@ namespace MovementStstem
         //需要在斜率数据那类里拿到浮动射线距离 这样写就不需要很长一行了
         private SlopeData slopeData;
 
+        //Day 2: Sprint 按键按下时间，用于区分短按（闪避）和长按（疾跑）
+        private float sprintButtonPressedTime;
+        protected bool isSprintButtonPressed;
+
         public PlayerGroundedState(PlayerMovementStateMachine playerMovementStateMachine) : base(playerMovementStateMachine)
         {
             //猜测是为了共享实例 这样改了一个另一个也能改 或者节省资源 
@@ -168,29 +172,35 @@ namespace MovementStstem
             //9.5添加移动和取消操作
             base.AddInputActionsCallBacks();
 
-            //stateMachine.Player.Input.PlayerActions.Movement.canceled += OnMovementCanceled;
-
-            //15.6添加冲刺开始回调
-            stateMachine.Player.Input.PlayerActions.Dash.started += OnDashStarted;
-
+            //Day 2: 将 Dash 合并到 Sprint，用 Hold 区分短按闪避 / 长按疾跑
+            //stateMachine.Player.Input.PlayerActions.Dash.started += OnDashStarted;
+            stateMachine.Player.Input.PlayerActions.Sprint.started += OnSprintStarted;
             stateMachine.Player.Input.PlayerActions.Sprint.performed += OnSprintPerformed;
             stateMachine.Player.Input.PlayerActions.Sprint.canceled += OnSprintCanceled;
 
             stateMachine.Player.Input.PlayerActions.Jump.started += OnJumpStarted;
+
+            //Day 1: 所有地面状态（Idle/Walk/Run/Sprint）都监听攻击输入
+            stateMachine.Player.Input.PlayerActions.Attack.started += OnAttackStarted;
         }
 
-    
+
 
         protected override void RemoveInputActionsCallBacks()
         {
             base.RemoveInputActionsCallBacks();
 
-            stateMachine.Player.Input.PlayerActions.Dash.started -= OnDashStarted;
+            //Day 2: 同步移除 Dash 监听
+            //stateMachine.Player.Input.PlayerActions.Dash.started -= OnDashStarted;
 
+            stateMachine.Player.Input.PlayerActions.Sprint.started -= OnSprintStarted;
             stateMachine.Player.Input.PlayerActions.Sprint.performed -= OnSprintPerformed;
             stateMachine.Player.Input.PlayerActions.Sprint.canceled -= OnSprintCanceled;
 
             stateMachine.Player.Input.PlayerActions.Jump.started -= OnJumpStarted;
+
+            //Day 1: 取消攻击输入监听
+            stateMachine.Player.Input.PlayerActions.Attack.started -= OnAttackStarted;
         }
 
         /// <summary>
@@ -258,14 +268,23 @@ namespace MovementStstem
         //    stateMachine.ChangeState(stateMachine.IdlingState);
         //}
 
-        protected virtual void OnDashStarted(InputAction.CallbackContext context)
+        //Day 2: 闪避逻辑已合并到 Sprint 短按，原 Dash 回调不再需要
+        //protected virtual void OnDashStarted(InputAction.CallbackContext context)
+        //{
+        //    stateMachine.ChangeState(stateMachine.DashingState);
+        //}
+
+        private void OnSprintStarted(InputAction.CallbackContext context)
         {
-            //15.6 输入方法 冲刺开始时 切换到冲刺状态
-            stateMachine.ChangeState(stateMachine.DashingState);
+            sprintButtonPressedTime = Time.time;
+            isSprintButtonPressed = true;
+            Debug.Log($"[SprintInput] Started | 当前状态: {this.GetType().Name} | MovementInput: {stateMachine.ReusableData.MovementInput}");
         }
 
         protected virtual void OnSprintPerformed(InputAction.CallbackContext context)
         {
+            Debug.Log($"[SprintInput] Performed | 当前状态: {this.GetType().Name} | MovementInput: {stateMachine.ReusableData.MovementInput}");
+
             stateMachine.ReusableData.ShouldSprint = true;
 
             if (stateMachine.ReusableData.MovementInput != Vector2.zero)
@@ -276,7 +295,37 @@ namespace MovementStstem
 
         protected virtual void OnSprintCanceled(InputAction.CallbackContext context)
         {
-            stateMachine.ReusableData.ShouldSprint = false;
+            isSprintButtonPressed = false;
+            float heldDuration = Time.time - sprintButtonPressedTime;
+            Debug.Log($"[SprintInput] Canceled | 当前状态: {this.GetType().Name} | 按住时长: {heldDuration:F3}s | ShouldSprint: {stateMachine.ReusableData.ShouldSprint}");
+
+            // 如果 ShouldSprint 为 true，说明长按已进入疾跑，松开只是结束疾跑
+            if (stateMachine.ReusableData.ShouldSprint)
+            {
+                stateMachine.ReusableData.ShouldSprint = false;
+                return;
+            }
+
+            // 否则是短按，尝试闪避
+            TryDash();
+        }
+
+        /// <summary>
+        /// Day 2: 尝试消耗体力并进入闪避状态。
+        /// </summary>
+        private void TryDash()
+        {
+            if (stateMachine.Player.Stamina == null)
+            {
+                return;
+            }
+
+            if (!stateMachine.Player.Stamina.TryConsume(movementData.DashData.DashStaminaCost))
+            {
+                return;
+            }
+
+            stateMachine.ChangeState(stateMachine.DashingState);
         }
 
         protected virtual void OnJumpStarted(InputAction.CallbackContext context)
@@ -284,6 +333,14 @@ namespace MovementStstem
 
             stateMachine.ChangeState(stateMachine.JumpingState);
         }
+
+        //Day 1: 地面状态通用攻击入口
+        protected virtual void OnAttackStarted(InputAction.CallbackContext context)
+        {
+            stateMachine.ChangeState(stateMachine.AttackingState);
+        }
+
+
         #endregion
 
     }

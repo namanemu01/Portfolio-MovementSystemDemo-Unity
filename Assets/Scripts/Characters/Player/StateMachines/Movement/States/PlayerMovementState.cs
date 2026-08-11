@@ -457,6 +457,11 @@ namespace MovementStstem
         {
             stateMachine.Player.Rigidbody.velocity = Vector3.zero;
         }
+        protected void ResetHorizontalVelocity()
+        {
+            Vector3 playerVerticalVelocity = GetPlayerVerticalVelocity();
+            stateMachine.Player.Rigidbody.velocity = playerVerticalVelocity;
+        }
         protected void ResetVerticalVelocity()
         {
             Vector3 playerHorizontalVelocity = GetPlayerHorizontalVelocity();

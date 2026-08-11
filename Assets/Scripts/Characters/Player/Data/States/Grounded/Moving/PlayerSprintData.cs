@@ -14,5 +14,8 @@ namespace MovementStstem
         [field: SerializeField][field: Range(0f, 5f)] public float SprintToRunTime { get; private set; } = 1f;
         //这里是从冲刺状态过渡到走，需要经过的跑状态的持续时间，所以写到冲刺数据里
         [field: SerializeField][field: Range(0f, 2f)] public float RunToWalkTime { get; private set; } = 0.5f;
+
+        //Day 2: 疾跑每秒消耗体力
+        [field: SerializeField][field: Range(0f, 100f)] public float StaminaCostPerSecond { get; private set; } = 20f;
     }
 }

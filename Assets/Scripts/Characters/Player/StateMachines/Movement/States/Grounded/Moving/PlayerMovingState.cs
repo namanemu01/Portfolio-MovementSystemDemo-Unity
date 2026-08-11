@@ -5,7 +5,7 @@ using UnityEngine;
 namespace MovementStstem
 {
     /// <summary>
-    /// 12.5 Õâ¸öÀà½«ÓÃÀ´´¦Àí¶¯»­Ğ§¹û£¬²¢ÇÒ³ÉÎªµØÃæ×´Ì¬µÄÏÂÒ»²ã£¬ÆäËûĞ¡×´Ì¬µÄÉÏÒ»²ã
+    /// 12.5 ï¿½ï¿½ï¿½ï¿½à½«ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò³ï¿½Îªï¿½ï¿½ï¿½ï¿½×´Ì¬ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ã£¬ï¿½ï¿½ï¿½ï¿½Ğ¡×´Ì¬ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½
     /// </summary>
     public class PlayerMovingState : PlayerGroundedState
     {
@@ -13,7 +13,7 @@ namespace MovementStstem
         {
         }
         #region IState Methods
-        public override void Enter()//36¸öÒıÓÃ
+        public override void Enter()//36ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         {
             base.Enter();
             StartAnimation(stateMachine.Player.AnimationData.MovingParemeterHash);
@@ -22,6 +22,18 @@ namespace MovementStstem
         {
             base.Exit();
             StopAnimation(stateMachine.Player.AnimationData.MovingParemeterHash);
+        }
+
+        //Day 2: ç§»åŠ¨ä¸­å¦‚æœ ShouldSprint è¢«ç½®ä¸º trueï¼Œç«‹å³åˆ‡æ¢åˆ°ç–¾è·‘
+        public override void Update()
+        {
+            base.Update();
+
+            if (stateMachine.ReusableData.ShouldSprint && !(this is PlayerSprintingState))
+            {
+                Debug.Log($"[SprintInput] MovingState æ£€æµ‹åˆ° ShouldSprintï¼Œä» {this.GetType().Name} åˆ‡æ¢åˆ° SprintingState");
+                stateMachine.ChangeState(stateMachine.SprintingState);
+            }
         }
         #endregion
     }

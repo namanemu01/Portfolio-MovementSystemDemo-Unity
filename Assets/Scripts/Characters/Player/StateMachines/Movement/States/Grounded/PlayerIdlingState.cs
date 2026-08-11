@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace MovementStstem
 {
@@ -67,7 +68,21 @@ namespace MovementStstem
             }
             ResetVelocity();
         }
-        
+
+        #endregion
+        #region Reusable Methods 可复用方法
+        protected override void AddInputActionsCallBacks()
+        {
+            base.AddInputActionsCallBacks();
+            //攻击输入已上提到 PlayerGroundedState，这里不再单独监听
+        }
+        protected override void RemoveInputActionsCallBacks()
+        {
+            base.RemoveInputActionsCallBacks();
+        }
+        #endregion
+        #region InputMethods
+        //攻击回调已移到 PlayerGroundedState
         #endregion
     }
 }

@@ -27,6 +27,9 @@ namespace MovementStstem
         public bool ShouldWalk { get; set; }
         public bool ShouldSprint { get; set; }
 
+        //Day3 因为避免攻击状态重复进入攻击状态
+        public bool AttackInput { get; set; }
+
         public Vector3 PublicProperty {  get; set; }
 
         //*当属性类型为引用类型时（如类、接口、数组、委托等），属性存储的是对实际数据的引用，而不是数据本身。

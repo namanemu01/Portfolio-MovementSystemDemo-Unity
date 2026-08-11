@@ -33,6 +33,9 @@ namespace MovementStstem
         //23
         public PlayerJumpingState JumpingState { get; }
         public PlayerFallingState FallingState { get; }
+
+        //自己加新功能
+        public PlayerAttackingState AttackingState { get; }
         public PlayerMovementStateMachine(Player player)
         {
             //将玩家引用传递给状态机
@@ -60,6 +63,8 @@ namespace MovementStstem
 
             JumpingState = new PlayerJumpingState(this);
             FallingState = new PlayerFallingState(this);
+
+            AttackingState = new PlayerAttackingState(this);
         }
     }
 }

@@ -28,6 +28,11 @@ namespace MovementStstem
         [field: SerializeField] public AnimationCurve SlopeSpeedAngles { get; private set; }
         //基础旋转数据脚本
         [field: SerializeField] public PlayerRotationData BaseRotationData { get; private set; }
+
+        //Day 2: 体力系统
+        [field: SerializeField][field: Range(1f, 200f)] public float MaxStamina { get; private set; } = 100f;
+        [field: SerializeField][field: Range(0f, 50f)] public float StaminaRegenRate { get; private set; } = 15f;
+
         [field: SerializeField] public PlayerIdleData IdleData { get; private set; }
         //行走数据脚本
         [field: SerializeField] public PlayerWalkData WalkData { get; private set; }
@@ -37,5 +42,11 @@ namespace MovementStstem
         [field: SerializeField] public PlayerDashData DashData { get; private set; }
         [field: SerializeField] public PlayerStopData StopData { get; private set; }
         [field: SerializeField] public PlayerRollData RollData { get; private set; }
+        //day3 攻击数据，因为下面用列表了 所以这里不需要单个了
+        //[field: SerializeField] public PlayerAttackData AttackData { get;private set; }
+        //在这里加上连招数据了，首先是基础连招
+        [field: SerializeField] public List<PlayerAttackData> BaseCombo { get; private set; } = new List<PlayerAttackData>();
+        //然后是道具可以捡起 增加的连招
+        [field:SerializeField]public List<PlayerAttackData> EnhancedCombo { get; private set; } = new List<PlayerAttackData>();
     }
 }
