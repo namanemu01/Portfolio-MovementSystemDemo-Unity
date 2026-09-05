@@ -313,7 +313,7 @@ namespace MovementStstem
         /// <summary>
         /// Day 2: 尝试消耗体力并进入闪避状态。
         /// </summary>
-        private void TryDash()
+        protected void TryDash()
         {
             if (stateMachine.Player.Stamina == null)
             {

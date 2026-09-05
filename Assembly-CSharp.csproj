@@ -77,6 +77,7 @@
     <Compile Include="Assets\Scripts\Characters\Player\Data\Layers\PlayerLayerData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Grounded\Stopping\PlayerStopData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Player.cs" />
+    <Compile Include="Assets\Scripts\Utilities\Pooling\PooledObject.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Airborne\PlayerFallData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Moving\PlayerMovingState.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Airborne\PlayerAirborneState.cs" />
@@ -118,6 +119,7 @@
     <Compile Include="Assets\Scripts\Characters\Player\Data\Animations\PlayerAnimationData.cs" />
     <Compile Include="Assets\Scripts\Utilities\Colliders\CapsuleColliderUtility.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\PlayerDashingState.cs" />
+    <Compile Include="Assets\Scripts\Managers\ObjectPoolManager.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Airborne\PlayerAirborneData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Grounded\Moving\PlayerSprintData.cs" />
     <Compile Include="Assets\Scripts\InterFaces\IDamageable.cs" />

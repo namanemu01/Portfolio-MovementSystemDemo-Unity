@@ -11,6 +11,8 @@ namespace MovementStstem
     {
         [field:Header("Combat")]//碰状体结构，给玩家用于触碰
         [field:SerializeField]public Collider AttackCollider { get; private set; }
+        //5.-2用于挥拳特效的触发点
+        [field: SerializeField] public Transform EffectSpawnPoint { get; private set; }
 
         [field:Header("References")]
         //12.3 ���òο���player�ű��� ���ο�����Ϊplayerso

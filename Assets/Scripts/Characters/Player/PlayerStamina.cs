@@ -22,6 +22,10 @@ namespace MovementStstem
         //Day 2 Debug: 用于控制日志频率
         private float lastLogStamina;
 
+        //private float baseYanchi = 5f;
+        //private float yanchi = 10f;
+        //private float currtime;
+
         private void Awake()
         {
             player = GetComponent<Player>();
@@ -44,6 +48,10 @@ namespace MovementStstem
 
         private void Update()
         {
+            //currtime += Time.deltaTime;
+            //float nowdelay = CurrentStamina > 0 ? baseYanchi : yanchi;
+            //if (currtime < nowdelay) return;
+
             if (!canRegen)
             {
                 return;
@@ -53,6 +61,7 @@ namespace MovementStstem
             {
                 return;
             }
+            
 
             float before = CurrentStamina;
             CurrentStamina = Mathf.Min(maxStamina, CurrentStamina + regenRate * Time.deltaTime);
@@ -110,6 +119,8 @@ namespace MovementStstem
                 return false;
             }
 
+            //currtime = 0;
+
             CurrentStamina -= amount;
             LogStamina($"消耗 {amount:F1}");
             return true;
@@ -121,7 +132,11 @@ namespace MovementStstem
         public void ConsumeOverTime(float amountPerSecond)
         {
             float before = CurrentStamina;
+
+            //currtime = 0;
+
             CurrentStamina = Mathf.Max(0f, CurrentStamina - amountPerSecond * Time.deltaTime);
+
             if (before != CurrentStamina)
             {
                 LogStamina("持续消耗");

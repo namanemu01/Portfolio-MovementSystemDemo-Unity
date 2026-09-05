@@ -121,17 +121,114 @@ MonoBehaviour:
     <BaseCombo>k__BackingField:
     - <AttackName>k__BackingField: attack1
       <Damage>k__BackingField: 10
-      <StaminaCost>k__BackingField: 15
+      <StaminaCost>k__BackingField: 0
       <ComboWindowStart>k__BackingField: 0.3
-      <ComboWindowEnd>k__BackingField: 0.8
+      <ComboWindowEnd>k__BackingField: 1.8
       <AttackDuration>k__BackingField: 1
+      <MovementSpeed>k__BackingField: 0
+      <MovementSpeedCurve>k__BackingField:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      <HitEffectPrefab>k__BackingField: {fileID: 7753669315571192381, guid: 62f01c33a0e395c4b8569d1df0635ea1, type: 3}
+      <HitEffectLifeTime>k__BackingField: 0.5
+      <SwingEffectPrefab>k__BackingField: {fileID: 5142220370641299521, guid: c6640df81a3e7b144adc5e4580806b50, type: 3}
+      <SwingEffectLifetime>k__BackingField: 0.3
     - <AttackName>k__BackingField: attack2
       <Damage>k__BackingField: 15
-      <StaminaCost>k__BackingField: 20
+      <StaminaCost>k__BackingField: 15
       <ComboWindowStart>k__BackingField: 0.3
-      <ComboWindowEnd>k__BackingField: 0.8
-      <AttackDuration>k__BackingField: 1
+      <ComboWindowEnd>k__BackingField: 1.5
+      <AttackDuration>k__BackingField: 1.6
+      <MovementSpeed>k__BackingField: 0
+      <MovementSpeedCurve>k__BackingField:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      <HitEffectPrefab>k__BackingField: {fileID: 7753669315571192381, guid: 62f01c33a0e395c4b8569d1df0635ea1, type: 3}
+      <HitEffectLifeTime>k__BackingField: 0.5
+      <SwingEffectPrefab>k__BackingField: {fileID: 5142220370641299521, guid: c6640df81a3e7b144adc5e4580806b50, type: 3}
+      <SwingEffectLifetime>k__BackingField: 0.3
+    - <AttackName>k__BackingField: attack3
+      <Damage>k__BackingField: 10
+      <StaminaCost>k__BackingField: 10
+      <ComboWindowStart>k__BackingField: 0.3
+      <ComboWindowEnd>k__BackingField: 2
+      <AttackDuration>k__BackingField: 2.4
+      <MovementSpeed>k__BackingField: 0
+      <MovementSpeedCurve>k__BackingField:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      <HitEffectPrefab>k__BackingField: {fileID: 7753669315571192381, guid: 62f01c33a0e395c4b8569d1df0635ea1, type: 3}
+      <HitEffectLifeTime>k__BackingField: 0.5
+      <SwingEffectPrefab>k__BackingField: {fileID: 5142220370641299521, guid: c6640df81a3e7b144adc5e4580806b50, type: 3}
+      <SwingEffectLifetime>k__BackingField: 0.3
+    - <AttackName>k__BackingField: attack4
+      <Damage>k__BackingField: 25
+      <StaminaCost>k__BackingField: 15
+      <ComboWindowStart>k__BackingField: 0.3
+      <ComboWindowEnd>k__BackingField: 1.5
+      <AttackDuration>k__BackingField: 1.5
+      <MovementSpeed>k__BackingField: 5
+      <MovementSpeedCurve>k__BackingField:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: -0.00077438354
+          value: 0.011165619
+          inSlope: 6.822242
+          outSlope: 6.822242
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.09359139
+        - serializedVersion: 3
+          time: 0.15
+          value: 1
+          inSlope: 3.2791855
+          outSlope: 3.2791855
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.7
+          value: 1
+          inSlope: -1.6666666
+          outSlope: -1.6666666
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -3.3333333
+          outSlope: -3.3333333
+          tangentMode: 34
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      <HitEffectPrefab>k__BackingField: {fileID: 7753669315571192381, guid: 62f01c33a0e395c4b8569d1df0635ea1, type: 3}
+      <HitEffectLifeTime>k__BackingField: 0.5
+      <SwingEffectPrefab>k__BackingField: {fileID: 5142220370641299521, guid: c6640df81a3e7b144adc5e4580806b50, type: 3}
+      <SwingEffectLifetime>k__BackingField: 0.3
     <EnhancedCombo>k__BackingField: []
+    <AutoTargetingRadius>k__BackingField: 5
+    <AutoTargetingAngle>k__BackingField: 45
+    <AutoTargetingLayerMask>k__BackingField:
+      serializedVersion: 2
+      m_Bits: 512
   <AirborneData>k__BackingField:
     <JumpData>k__BackingField:
       <RotationData>k__BackingField:
