@@ -48,5 +48,10 @@ namespace MovementStstem
         [field: SerializeField] public List<PlayerAttackData> BaseCombo { get; private set; } = new List<PlayerAttackData>();
         //然后是道具可以捡起 增加的连招
         [field:SerializeField]public List<PlayerAttackData> EnhancedCombo { get; private set; } = new List<PlayerAttackData>();
+
+        //day5 自动索敌
+        [field:SerializeField] public float AutoTargetingRadius { get; private set; } = 5f;
+        [field:SerializeField] public float AutoTargetingAngle { get; private set; } = 140f;
+        [field:SerializeField] public LayerMask AutoTargetingLayerMask { get; private set; } 
     }
 }

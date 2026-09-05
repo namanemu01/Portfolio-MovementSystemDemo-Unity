@@ -191,6 +191,13 @@ namespace MovementStstem
         protected override void OnSprintCanceled(InputAction.CallbackContext context)
         {
             stateMachine.ReusableData.ShouldSprint = false;
+            isSprintButtonPressed = false;
+        }
+
+        //day4:闪避不能攻击
+        protected override void OnAttackStarted(InputAction.CallbackContext context)
+        {
+            
         }
         #endregion
 

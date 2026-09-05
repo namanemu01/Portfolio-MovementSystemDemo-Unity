@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 namespace MovementStstem
 {
     public class PlayerAttackingState : PlayerGroundedState
     {
+
         //当前连招索引
         private int currentComboIndex;
         //当前攻击播放时长
@@ -26,6 +28,10 @@ namespace MovementStstem
             stateMachine.ReusableData.MovementSpeedModifier = 0f;
 
             base.Enter();
+
+            //day5 自动索敌
+            AutoTargeting();
+
             StartAnimation(stateMachine.Player.AnimationData.AttackParemeterHash);
 
             //每次进入都从第一个开始
@@ -41,6 +47,7 @@ namespace MovementStstem
 
             Debug.Log("攻击碰撞器已打开");
         }
+
 
         public override void Exit()
         {
@@ -66,8 +73,32 @@ namespace MovementStstem
         public override void PhysicsUpdate()
         {
             base.PhysicsUpdate();
-            //攻击期间只重置水平速度，保留垂直速度，避免破坏地面浮动导致穿模
-            ResetHorizontalVelocity();
+
+            List<PlayerAttackData> combo = GetAvailableCombo();
+            PlayerAttackData currentAttack = combo[currentComboIndex - 1];
+
+            // 如果当前攻击段配置了位移速度，就向前移动
+            if (currentAttack.MovementSpeed > 0f)
+            {
+                Vector3 forward = stateMachine.Player.transform.forward;
+                forward.y = 0f;
+                forward.Normalize();
+
+                // 按攻击进度采样速度曲线，让移动有起跳、冲刺、落地减速的变化
+                float elapsedTime = Time.time - currentAttackTime;
+                float progress = Mathf.Clamp01(elapsedTime / currentAttack.AttackDuration);
+                float speedMultiplier = currentAttack.MovementSpeedCurve?.Evaluate(progress) ?? 1f;
+
+                Vector3 velocity = forward * currentAttack.MovementSpeed * speedMultiplier;
+                velocity.y = stateMachine.Player.Rigidbody.velocity.y;
+                stateMachine.Player.Rigidbody.velocity = velocity;
+            }
+            else
+            {
+                //攻击期间只重置水平速度，保留垂直速度，避免破坏地面浮动导致穿模
+                ResetHorizontalVelocity();
+            }
+           
         }
         public override void Update()
         {
@@ -107,17 +138,84 @@ namespace MovementStstem
                 stateMachine.ChangeState(stateMachine.IdlingState);
             }
         }
-    
+
         #endregion
 
         #region Reusable Methods 可重用方法
+
         /// <summary>
-        /// 让子状态被覆盖，避免自己进入自己重新动画,并且在这里输入缓存
+        /// 进行一个自动索敌的操作，在140范围内寻找最近的敌人，设为目标
         /// </summary>
-        /// <param name="context"></param>
-        protected override void OnAttackStarted(InputAction.CallbackContext context)
+        /// <exception cref="NotImplementedException"></exception>
+        private void AutoTargeting()
         {
-            hasBufferedInput = true;
+            Transform closestTarget = null;
+            float closestDistance = float.MaxValue;
+
+            Transform playerTransform = stateMachine.Player.transform;
+            Vector3 playerPosition = playerTransform.position;
+            Vector3 playerForward = playerTransform.forward;
+            playerForward.y = 0f;
+            playerForward.Normalize();
+
+            //先设定140度
+            Collider[] colliders = Physics.OverlapSphere(
+                playerPosition,
+                movementData.AutoTargetingRadius,
+                movementData.AutoTargetingLayerMask
+                );
+
+
+            //寻找敌人层
+            foreach(Collider col in colliders)
+            {
+                //如果是自己就下一个
+                if(col.transform.IsChildOf(playerTransform))
+                {
+                    continue;
+                }
+
+                IDamageable damageable = PlayerAttackTrigger.FindDamageable(col.transform);
+                //如果是不能受伤的
+                if (damageable == null)
+                {
+                    continue;
+                }
+
+                //方向和距离
+                Vector3 direction = col.transform.position - playerPosition;
+                direction.y = 0f;
+
+                float distance = direction.magnitude;
+
+                //寻找角度范围内，如果大于范围就退出
+                if (Vector3.Angle(playerForward,direction) > movementData.AutoTargetingAngle * 0.5f)
+                {
+                    continue;
+                }
+                //设置最小距离更新
+                if(distance < closestDistance)
+                {
+                    closestDistance = distance;
+                    closestTarget = col.transform;
+                }
+            }
+            //敌人在角度范围内
+            //最近的敌人，如果有就
+            //修改玩家朝向然后返回
+            if (closestTarget != null)
+            {
+                Vector3 targetDirection = closestTarget.position - playerPosition;
+                targetDirection.y = 0f;
+                playerTransform.rotation = Quaternion.LookRotation(targetDirection);
+                Debug.Log($"索敌成功，转向：{closestTarget.name}");
+            }
+            else
+            {
+                Debug.Log("索敌失败，范围内无目标");
+            }
+
+
         }
 
         /// <summary>
@@ -142,13 +240,36 @@ namespace MovementStstem
             //设置动画
             stateMachine.Player.Animator.SetInteger(stateMachine.Player.AnimationData.AttackComboParemeterHash, currentComboIndex);
 
+            // 5-3生成挥拳特效
+            if (attackData.SwingEffectPrefab != null && stateMachine.Player.EffectSpawnPoint != null)
+            {
+                GameObject swingEffect = ObjectPoolManager.Instance.GetObject(
+                    attackData.SwingEffectPrefab,
+                    stateMachine.Player.EffectSpawnPoint.position,
+                    stateMachine.Player.EffectSpawnPoint.rotation
+                );
+
+                if (swingEffect.TryGetComponent<PooledObject>(out PooledObject pooled))
+                {
+                    pooled.Init(attackData.SwingEffectPrefab, attackData.SwingEffectLifetime);
+                }
+                else
+                {
+                    PooledObject autoPooled = swingEffect.AddComponent<PooledObject>();
+                    autoPooled.Init(attackData.SwingEffectPrefab, attackData.SwingEffectLifetime);
+                }
+            }
+
             //打开攻击碰撞器
             stateMachine.Player.AttackCollider.enabled = true;
 
-            //重置命中记录，避免上一段攻击影响本次
+            //重置命中记录，避免上一段攻击影响本次  并且接取特效
             if (stateMachine.Player.AttackCollider.TryGetComponent<PlayerAttackTrigger>(out PlayerAttackTrigger trigger))
             {
                 trigger.ResetDamagedTargets();
+
+                //5-2攻击到的时候用的
+                trigger.SetCurrentEffect(attackData.HitEffectPrefab, attackData.HitEffectLifeTime);
             }
 
             //消耗体力
@@ -167,6 +288,36 @@ namespace MovementStstem
             List<PlayerAttackData> combo = new List<PlayerAttackData>(movementData.BaseCombo);
             combo.AddRange(movementData.EnhancedCombo);
             return combo;
+        }
+        #endregion
+        #region Input Methods 输入方法
+        /// <summary>
+        /// 让子状态被覆盖，避免自己进入自己重新动画,并且在这里输入缓存
+        /// </summary>
+        /// <param name="context"></param>
+        protected override void OnAttackStarted(InputAction.CallbackContext context)
+        {
+            hasBufferedInput = true;
+        }
+
+        protected override void OnSprintPerformed(InputAction.CallbackContext context)
+        {
+            
+        }
+        protected override void OnSprintCanceled(InputAction.CallbackContext context)
+        {
+            isSprintButtonPressed = false;
+            stateMachine.ReusableData.ShouldSprint = false;
+
+            float elapsedTime = Time.time - currentAttackTime;
+            List<PlayerAttackData> combo = GetAvailableCombo();
+            PlayerAttackData currentAttack = combo[currentComboIndex - 1];
+
+            if (elapsedTime >= currentAttack.ComboWindowStart)
+            {
+                hasBufferedInput = false;
+                TryDash();
+            }
         }
         #endregion
     }
