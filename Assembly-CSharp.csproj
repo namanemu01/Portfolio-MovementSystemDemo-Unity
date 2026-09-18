@@ -80,10 +80,12 @@
     <Compile Include="Assets\Scripts\Utilities\Pooling\PooledObject.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Airborne\PlayerFallData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Moving\PlayerMovingState.cs" />
+    <Compile Include="Assets\Scripts\Quests\SpawnPoint.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Airborne\PlayerAirborneState.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\Grounded\PlayerDashData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Utilities\Animation\AnimationEventForwarder.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\PlayerIdlingState.cs" />
+    <Compile Include="Assets\Scripts\Quests\QuestSO.cs" />
     <Compile Include="Assets\Scripts\Characters\Enemy\Data\EnemyHealthData.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\States\PlayerRotationData.cs" />
     <Compile Include="Assets\Scripts\StateMachine\IState.cs" />
@@ -114,6 +116,7 @@
     <Compile Include="Assets\Scripts\Characters\Player\Data\ScriptableObject\PlayerSO.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\PlayerMovementState.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Landing\PlayerLandingState.cs" />
+    <Compile Include="Assets\Scripts\Quests\QuestManager.cs" />
     <Compile Include="Assets\Scripts\StateMachine\StateMachine.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\StateMachines\Movement\States\Grounded\Moving\PlayerWalkingState.cs" />
     <Compile Include="Assets\Scripts\Characters\Player\Data\Animations\PlayerAnimationData.cs" />

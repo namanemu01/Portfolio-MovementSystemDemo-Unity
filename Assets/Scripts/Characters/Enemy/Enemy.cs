@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,6 +17,9 @@ namespace MovementStstem
 
         //先缓存Animator组件，避免每次都GetComponent
         private Animator animator;
+
+        //day6 敌人死亡事件，其他系统可以订阅
+        public event Action<Enemy> OnDied; 
 
         private void Awake()
         {
@@ -72,6 +76,9 @@ namespace MovementStstem
 
             isDead = true;
             Debug.Log("敌人死亡");
+
+            //触发死亡事件，通知其他系统 算是观察者模式的体现
+            OnDied?.Invoke(this);
 
             //使用 Trigger 触发死亡动画，避免 Bool 导致的状态闪烁
             animator.SetTrigger(AnimationData.DeadParameterName);

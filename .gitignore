@@ -45,6 +45,9 @@ ServerData/
 .idea/
 .vs/
 
+# AI 助手本地配置（含个人权限设置，不入库）
+.claude/
+
 # OS files
 .DS_Store
 Thumbs.db
