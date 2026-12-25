@@ -86,3 +86,11 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 - 新增状态应继承 `PlayerMovementState` 或其地面/空中子类，在 `PlayerMovementStateMachine` 中注册实例，并通过已有数据类或新增 Serializable 数据类配置参数。
 - UI 与状态机解耦：如需新增血条等 UI，建议通过独立组件（如 `PlayerHealth` + `PlayerHealthBarUI`）以事件/回调方式通信，不直接侵入移动状态机。
+
+## 长期交接与学习 v1.1
+新会话先读 PENDING.md、CONVERSATION.md、PROGRESS.md、TODO.md 和 LEARNING.md。查看当前分支和本地改动。使用 $project-handoff；未识别时按 .agents/skills/project-handoff/SKILL.md 和 references 执行。
+- 未决事项等用户本人确认，不代答。暂停和提出关键问题前，在可写任务里更新问题、进度及可验收的下一步。只读任务不落盘。
+- 中文边做边教，用真实代码解释框架、调用路径、一个技巧和可选实验，区分讲过和掌握。不要把教学当成继续工作的门槛。
+- 换设备先核实分支和提交。换号读 references/account.md。记录同步状态，不自动推送、改权限、切分支或覆盖本地工作。
+
+本项目任务 UI 在 dev。读取《任务系统进度.md》，其内容是 81c19d5 时的快照。先核实最新决定。旧攻击时长说明可能与后来的连招实现不同，以当前代码为准。
